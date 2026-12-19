@@ -2,46 +2,39 @@
 
 ## Product intent & audience
 
-- Transforming the existing **Sciencefolio** template (minimal static 4-page personal homepage: `index.html`, `about.html`, `research.html`, `work.html`) into a personal **Product Owner / Product Manager portfolio** for **Phạm Phương Anh**.
+- Personal **Product Owner / Product Manager portfolio** for **Phạm Phương Anh**, built by transforming the existing **Sciencefolio** static template (`index.html`, `about.html`, `research.html`, `work.html`).
 - Audience: recruiters, hiring managers, and peers evaluating her product work.
 
 ## Brand personality & voice
 
-- Template ethos (per AGENTS.md): content-first, honest, no decoration; never invent facts; delete empty sections rather than pad them; no dead placeholder links.
-- Voice for PM positioning: crisp, modern, outcomes-focused (problem → approach → outcome with metrics). CV supplies real metrics.
+- Template ethos: content-first, honest, no decoration; never invent facts; delete empty sections rather than pad them; no dead placeholder links.
+- Voice: crisp, modern, outcomes-focused (problem → approach → outcome with metrics); CV is the factual source.
 
 ## Visual design & UX direction
 
-- Plain HTML/CSS/JS, no build step, no framework — intentional; keep it static and framework-free.
+- Plain HTML/CSS/JS, no build step, no framework — keep it static.
 - Design system: 2px rules, hard corners, no animations/gradients/shadows/rounded corners, centered axis, three heading weights.
-- Theme config: `css/tokens.css` (accent color, fonts), `js/theme.js` (type pack: `grotesk` or `serif`, plus dark/light toggle); Google Fonts link on each page must be trimmed to the chosen pack's fonts.
-- Recommended (pending user choice): **grotesk** pack + cobalt or forest accent.
-- Nav bar and footer must stay identical across all four pages; one `<h1>` per page; real links/buttons with alt text.
-- Copy-a-block editing pattern: items are duplicated/deleted as whole `.col` / `.entry` / `.chapter` blocks.
+- Theme: **grotesk type pack** with **cobalt accent** (confirmed). Google Fonts links on each page trimmed to chosen pack's fonts.
+- Nav bar and footer identical across all four pages; one `<h1>` per page; real links/buttons with alt text.
+- Copy-a-block editing pattern: duplicate/delete whole `.col` / `.entry` / `.chapter` blocks.
 
 ## Decisions, constraints & rationale
 
-- No files modified yet — awaiting plan approval; CV received and confirmed as the factual source.
-- AGENTS.md customization rules: replace all "Alex Morgan" placeholders (titles, meta descriptions, nav, footer) on all four pages; keep `work.html` filename even if relabeled.
-- Factual content now available from CV:
-  - Experience: **Green SM**, **NAB Vietnam**, **AHT TECH**.
-  - Flagship case studies: **Loyalty gamification at Green SM** and **Favorite Management at NAB** (CV metrics to be used, pending permission to feature publicly).
-  - Education: Foreign Trade University, Logistics and Supply Chain Management.
-  - Skills/toolkit: product discovery, requirements, Agile/Scrum, UX prototyping, API specifications, data analysis, SQL, Jira, Figma.
-- Proposed mapping (not yet approved):
-  - "Work" label → suggested rename to **Projects** (touches nav on all pages, `<h1>`/`<title>` in `work.html`, home "Selected work" heading + "All work" link).
-  - Home research teasers → 3 product strengths/domains (e.g. Discovery, Delivery, Stakeholders); "Selected work" → 3 flagship product wins.
-  - About → PM story + Education, Experience (roles with impact one-liners), Talks & honours → "Speaking, certifications & awards" or removed if empty.
-  - Research page → "How I work": 2–3 product case studies (problem → approach → outcome) + Methods & tools tag cloud → PM toolkit.
-  - Work page filters → e.g. Products / Case studies / Side projects / Talks; each entry's `data-type` must match a filter button.
-  - Remove Scholar/ORCID links; replace with LinkedIn, GitHub, email, CV (links still to be supplied).
-- Assets: uploaded CV PDF becomes `files/cv.pdf` (keep filename); portrait into `images/`; delete placeholder figures/links rather than leave dangling.
-- Suggested display line: "Product Owner / Product Manager · Hanoi, Vietnam" (pending confirmation).
-- Do not store phone numbers or any credentials in project memory; if contact details go public, only what the user explicitly approves.
-- `netlify.toml`, `.nojekyll` and npm config need no changes; npm error in terminal is harmless.
+- User decisions confirmed:
+  - Display line: **"Product Owner"**.
+  - Public contact: **both phone and email** approved for the site.
+  - Page label: **keep "Work"** (no rename to "Projects").
+  - LinkedIn: `https://www.linkedin.com/in/phuong-anh-p-40b4b4246`.
+  - Design: grotesk + cobalt; **feature Green SM loyalty gamification and NAB Favorite Management case studies publicly with CV metrics** (approved).
+- AGENTS.md rules: replace all "Alex Morgan" placeholders (titles, meta, nav, footer) on all four pages; keep `work.html` filename.
+- Content mapping: home teasers → 3 product strengths; "Selected work" → flagship wins; About → PM story + education (Foreign Trade University, Logistics & Supply Chain Management) + experience (Green SM, NAB Vietnam, AHT TECH); Research page → "How I work" case studies + PM toolkit (discovery, requirements, Agile/Scrum, UX prototyping, API specs, data analysis, SQL, Jira, Figma); Work filters with matching `data-type`s.
+- Remove Scholar/ORCID links; replace with LinkedIn, email, phone, CV.
+- Assets: uploaded CV PDF → `files/cv.pdf` (keep filename); portrait into `images/`; delete placeholder figures rather than leave dangling.
+- Do not store credentials or secrets in project memory.
+- `netlify.toml`, `.nojekyll`, npm config need no changes.
 
 ## Open questions & assumptions
 
-- Awaiting user confirmation on: display line ("Product Owner / Product Manager · Hanoi, Vietnam"?), whether to show phone vs. email-only publicly, keep "Work" vs. rename to "Projects", profile links (LinkedIn/GitHub), design choice (grotesk vs serif, cobalt vs forest accent), and permission to feature Green SM/NAB case studies with CV metrics.
-- User has not yet provided: portrait image, LinkedIn/GitHub links, city confirmation.
+- Awaiting/missing from user: **portrait image**, **GitHub link** (only LinkedIn provided), **city confirmation** (Hanoi, Vietnam assumed but not confirmed).
+- No live visual browser check was possible; content/structure checks passed but visual verification remains outstanding.
 - `.bolt/prompt` is currently empty; if global instructions are added later, memory defers to them.
